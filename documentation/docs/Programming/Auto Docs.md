@@ -2,7 +2,7 @@
 ## Basics of Autos
 To create an auto you will need to use the existing commands to create a routine.
 Every auto is typically represented with an `AutoRoutine` object. The commands these 
-`AutoRoutines` call often use trajectories generated
+`AutoRoutines` call often use trajectories generated in choreo. In the example of 2026, `AutoRoutines` would run a choreo path with markers and each marker would be assigned to a command in `AutoRoutines.java`.
 ### What is `AutoRoutines.java`?
 The `AutoRoutines.java` file holds all of the differents autoroutines that we 
 use for autos. For example, this is an autoroutine:  
