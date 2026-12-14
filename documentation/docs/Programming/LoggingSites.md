@@ -9,7 +9,7 @@ It does help a bit to understand _how_ we get everything to work, so here are th
 2. The script then cuts off the .wpilog path name and and sends that log file over to the `biglogdata` branch in a git commit with the commit name as the log name. 
 3. Then, the workflow on the `biglogdata` branch, `uploadlog.yml` is triggered by a push to the branch and verifies that the last commit came from the commiter name "uploadlog"
 4. If it is a valid commiter, then it triggers the `gh-pages` workflow on the `gh-pages` branch by pushing a commit to that branch with the log name as the name of the commit.
-5. The workflow takes the data from the wpilog file, which adds that log onto the website (https://team2122.github.io/TatorEyes2/) and notifies Discord using a that there was a new log, providing the links for both the electrical and vision logs
+5. The workflow takes the data from the wpilog file, which adds that log onto the website (https://team2122.github.io/TatorEyes2/) and notifies Discord (using a webhook) saying there was a new log, providing the links for both the electrical and vision logs
 6. When loaded, it takes the data from the file and puts it inside the graphs inside the `electrical.js` and `vision.js` files
 7. Those graphs have IDs, (for example, "stats"), which we use to embed in canvases in the HTML files (`electrical.html` and `vision.html` respectively), and boom! We have graphs on a website!
 
@@ -40,9 +40,11 @@ You are going to want to replace each of the values currently in there with the 
 
 Then, on the right side, give those logs a name! It should be the value type (ex: current), the subsystem it's from, and then the specific motor for most.
 
-Next, for parts of a subsystem that you might want to combine into a subsystem total, put each of the sybsystems you want to combine into the `constructThese` array by adding a String with the convention `<value type>/<subsystem>` for each subsystem you want to combine.
+Next, for parts of a subsystem that you might want to combine into a subsystem total, put each of the subsystems you want to combine into the `constructThese` array by adding a String with the convention `<value type>/<subsystem>` for each subsystem you want to combine.
 
-Lastly, make sure that the metaprefix, aka the path to the current limits is the same, so those are logged too :)
+Lastly, make sure that the metaprefix, aka the path to the current limits, is the same, so those are logged too :)
+
+for example, the 2026 Offseason path to the current limits in AdvantageScope is `/RealOutputs/CurrentLimits/`
 
 #### Adjusting Display
 
