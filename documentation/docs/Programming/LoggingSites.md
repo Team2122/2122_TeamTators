@@ -25,6 +25,8 @@ If there is not a git tag yet for the most recent past robot's version, add one!
 
 You can do this by doing `git tag <tag_name>` (Please stick to the name convention of `<YY>_<on/off (short for onseason or offseason)>_<robot name>` for consistency).
 
+The point of this tag to separate logs and script logic between robot, since logic changes vastly depending on what subsystems we are logging data for. This way, we can look at logs from years past (and even make new ones) without tracking down the last commit for that robot!
+
 
 #### Adjusting Data Collection
 
